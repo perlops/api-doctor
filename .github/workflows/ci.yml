@@ -14,18 +14,27 @@ permissions:
   contents: read
 
 jobs:
-  build-and-test:
-    name: Build and Test
+    name: Build and Test (Perl ${{ matrix.perl }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        perl:
+          - '5.36'
+          - '5.38'
+          - '5.40'
+          - '5.42'
+          - '5.44'
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Perl
         uses: shogo82148/actions-setup-perl@v1
         with:
-          perl-version: '5.36'
+          perl-version: ${{ matrix.perl }}
 
       - name: Display Perl version
         run: perl -V
