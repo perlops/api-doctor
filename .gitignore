@@ -39,3 +39,38 @@ inc/
 /.carmel/
 # cpanfile.snapshot should generally be ignored for library code, otherwise included
 # cpanfile.snapshot
+
+# PerlOps API Doctor
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs and diagnostic reports
+*.log
+/reports/
+/diagnostics/
+
+# Code coverage
+/cover_db/
+
+# Editor and IDE settings
+/.vscode/
+/.idea/
+*.swp
+*.swo
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.tdy
+*.ERR
+
+# Operating system files
+.DS_Store
+Thumbs.db

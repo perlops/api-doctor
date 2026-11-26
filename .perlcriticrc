@@ -1,0 +1,23 @@
+# PerlOps API Doctor
+# Automate. Secure. Modernize.
+
+severity = 3
+verbose = 8
+
+# Security
+[InputOutput::ProhibitTwoArgOpen]
+
+[BuiltinFunctions::ProhibitStringyEval]
+
+# Code quality
+[TestingAndDebugging::RequireUseStrict]
+
+[TestingAndDebugging::RequireUseWarnings]
+
+[Subroutines::ProhibitExplicitReturnUndef]
+
+# Maintainability
+[Subroutines::ProhibitExcessComplexity]
+max_mccabe = 20
+
+[ValuesAndExpressions::ProhibitHardTabs]
