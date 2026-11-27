@@ -81,3 +81,46 @@ jobs:
       - name: Run static analysis
         run: |
           perlcritic --profile .perlcriticrc lib/ bin/ t/ Makefile.PL
+
+  code-coverage:
+    name: Code Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.44'
+
+      - name: Install dependencies
+        run: cpanm --notest --installdeps .
+
+      - name: Install coverage tools
+        run: cpanm --notest Devel::Cover@1.52
+
+      - name: Configure build
+        run: perl Makefile.PL
+
+      - name: Build
+        run: make
+
+      - name: Run tests with coverage
+        run: cover -test
+
+      - name: Publish coverage summary
+        run: |
+          echo "## Code Coverage" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cover -report text >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-coverage-report
+          path: cover_db/
+          retention-days: 30
+          if-no-files-found: error

@@ -70,4 +70,12 @@ subtest 'Invalid option' => sub {
     like($result->{stderr}, qr/Unknown option/i, 'Error message displayed');
 };
 
+subtest 'CLI without arguments' => sub {
+    my $result = run_cli();
+
+    is($result->{exit_code}, 0, 'Exit code is zero');
+    like($result->{stdout}, qr/Usage:/x,    'Usage information is displayed');
+    like($result->{stdout}, qr/--version/x, 'Version option is displayed');
+};
+
 done_testing;
