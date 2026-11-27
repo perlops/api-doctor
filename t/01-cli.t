@@ -1,3 +1,4 @@
+## no critic (Modules::RequireExplicitPackage, Modules::RequireEndWithOne)
 use v5.36;
 use strict;
 use warnings;
@@ -13,24 +14,17 @@ sub run_cli {
 
     my $stderr = gensym;
 
-    my $pid = open3(
-        my $stdin,
-        my $stdout,
-        $stderr,
-        $^X,
-        'bin/api-doctor',
-        @args
-    );
+    my $pid = open3(my $stdin, my $stdout, $stderr, $^X, 'bin/api-doctor', @args);
 
     close $stdin;
 
     my $output = do {
-        local $/;
+        local $/ = undef;
         <$stdout> // '';
     };
 
     my $errors = do {
-        local $/;
+        local $/ = undef;
         <$stderr> // '';
     };
 
@@ -53,7 +47,7 @@ subtest 'Version option' => sub {
 
     like(
         $result->{stdout},
-        qr/PerlOps API Doctor \Q$PerlOps::APIDoctor::VERSION\E/,
+        qr/PerlOps[ ]API[ ]Doctor[ ]\Q$PerlOps::APIDoctor::VERSION\E/x,
         'Correct version displayed'
     );
 };
@@ -63,17 +57,9 @@ subtest 'Help option' => sub {
 
     is($result->{exit_code}, 0, 'Successful exit');
 
-    like(
-        $result->{stdout},
-        qr/Usage:/,
-        'Usage information displayed'
-    );
+    like($result->{stdout}, qr/Usage:/x, 'Usage information displayed');
 
-    like(
-        $result->{stdout},
-        qr/--version/,
-        'Version option documented'
-    );
+    like($result->{stdout}, qr/--version/x, 'Version option documented');
 };
 
 subtest 'Invalid option' => sub {
@@ -81,11 +67,7 @@ subtest 'Invalid option' => sub {
 
     is($result->{exit_code}, 2, 'Invalid option rejected');
 
-    like(
-        $result->{stderr},
-        qr/Unknown option/i,
-        'Error message displayed'
-    );
+    like($result->{stderr}, qr/Unknown option/i, 'Error message displayed');
 };
 
 done_testing;

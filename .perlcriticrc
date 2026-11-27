@@ -20,4 +20,7 @@ verbose = 8
 [Subroutines::ProhibitExcessComplexity]
 max_mccabe = 20
 
-[ValuesAndExpressions::ProhibitHardTabs]
+[CodeLayout::ProhibitHardTabs]
+
+# Allow modern Perl version declarations
+[-ValuesAndExpressions::ProhibitVersionStrings]

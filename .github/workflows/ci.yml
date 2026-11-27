@@ -51,3 +51,33 @@ jobs:
 
       - name: Run tests
         run: make test
+
+  quality-gates:
+    name: Quality Gates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.44'
+
+      - name: Install quality tools
+        run: |
+          cpanm --notest Perl::Tidy@20260826 Perl::Critic
+
+      - name: Check code formatting
+        run: |
+          perltidy --profile=.perltidyrc --assert-tidy \
+            lib/PerlOps/APIDoctor.pm \
+            bin/api-doctor \
+            t/00-load.t \
+            t/01-cli.t \
+            Makefile.PL
+
+      - name: Run static analysis
+        run: |
+          perlcritic --profile .perlcriticrc lib/ bin/ t/ Makefile.PL

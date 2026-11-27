@@ -27,16 +27,14 @@ WriteMakefile(
         'Test2::V0' => 0,
     },
 
-    EXE_FILES => [
-        'bin/api-doctor',
-    ],
+    EXE_FILES => ['bin/api-doctor',],
 
     META_MERGE => {
         'meta-spec' => {
             version => 2,
         },
         resources => {
-            homepage => 'https://github.com/perlops/api-doctor',
+            homepage   => 'https://github.com/perlops/api-doctor',
             repository => {
                 type => 'git',
                 url  => 'https://github.com/perlops/api-doctor.git',
