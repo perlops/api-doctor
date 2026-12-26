@@ -1,3 +1,4 @@
+
 name: Continuous Integration
 
 on:
@@ -32,16 +33,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Set up Perl
+      - name: Set up Perl and cache dependencies
         uses: shogo82148/actions-setup-perl@v1
         with:
           perl-version: ${{ matrix.perl }}
+          install-modules-with: cpanm
+          install-modules-args: --notest
+          enable-modules-cache: true
 
       - name: Display Perl version
         run: perl -V
-
-      - name: Install dependencies
-        run: cpanm --notest --installdeps .
 
       - name: Configure build
         run: perl Makefile.PL
